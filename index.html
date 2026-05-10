@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced MCQ Exam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #008080; --secondary: #004d4d; --accent: #ff9800; --bg: #f0f4f8; --text: #2d3436; --white: #ffffff; --success: #2ecc71; --error: #e74c3c; --gray: #7f8fa6; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: var(--white); width: 95%; max-width: 700px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; text-align: center; position: relative; }
+        
+        header h1 { color: var(--primary); margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+        .btn { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 15px; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(0,128,128,0.3); font-weight: 600; width: 100%; max-width: 250px; }
+        .btn:hover { transform: scale(1.02); }
+        .btn-gray { background: var(--gray); box-shadow: 0 4px 15px rgba(127,143,166,0.3); }
+        .btn-gray:hover { background: #718093; }
+        .btn-warning { background: linear-gradient(45deg, #e67e22, #d35400); box-shadow: 0 4px 15px rgba(230,126,34,0.3); font-family: 'Cairo', sans-serif; font-size: 1.1rem; max-width: 100%;}
+        
+        .nav-buttons { display: flex; gap: 15px; justify-content: space-between; margin-top: 20px; }
+        .nav-buttons .btn { margin-top: 0; max-width: 48%; }
+        
+        .question-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px; gap: 15px;}
+        .question-box { font-size: 1.1rem; font-weight: 600; text-align: left; color: var(--secondary); line-height: 1.5; margin: 0; flex-grow: 1; }
+        
+        .badge { display: inline-block; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: white; white-space: nowrap;}
+        .badge-easy { background-color: #2ecc71; }
+        .badge-medium { background-color: #f1c40f; color: #333; }
+        .badge-hard { background-color: #e74c3c; }
+        
+        .difficulty-selector { width: 100%; max-width: 250px; padding: 10px; margin: 15px auto; border-radius: 8px; border: 2px solid var(--primary); font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--secondary); outline: none; cursor: pointer; background: #f8f9fa; }
+        
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: var(--white); border: 2px solid #e0e0e0; padding: 15px; border-radius: 12px; cursor: pointer; text-align: left; transition: 0.3s; font-weight: 500; color: #555; position: relative; }
+        .option-btn:hover:not(.disabled) { background: #f9f9f9; border-color: var(--primary); }
+        .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: var(--error); color: #721c24; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.9; }
+        
+        .explanation-box { display: none; background: #e8f4f8; border-right: 5px solid var(--primary); padding: 15px; margin-top: 20px; text-align: right; direction: rtl; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem; line-height: 1.6; }
+        
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .progress-bar { width: 100%; height: 8px; background: #eee; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .contact-card { background: #f8f9fa; border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .social-btns { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .social-link { text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; color: white; }
+        .telegram { background: #0088cc; }
+        .whatsapp { background: #25d366; }
+
+        #retry-container { background: #fff3e0; border: 1px solid #ffe0b2; padding: 15px; border-radius: 12px; margin-top: 15px; }
+        #retry-container p { font-family: 'Cairo', sans-serif; color: #d35400; margin: 0 0 10px 0; font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="start-screen" class="screen active">
+        <header>
+            <h1>ElBadawi Med Academy 🩺</h1>
+            <p>Dr. El-Sayed El-Badawy</p>
+        </header>
+        <div style="margin: 25px 0;"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" width="90"></div>
+        <h3 id="quiz-title-display" style="color:var(--accent);">Medical Exam</h3>
+        <p>30 MCQs | Clinical Cases Included</p>
+        
+        <select id="difficulty-filter" class="difficulty-selector">
+            <option value="all">🌐 All Questions (Mix)</option>
+            <option value="easy">🟢 Easy Only</option>
+            <option value="medium">🟡 Medium Only</option>
+            <option value="hard">🔴 Hard (Clinical Scenarios)</option>
+        </select>
+
+        <button class="btn" onclick="startQuiz()">Start Challenge</button>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+        <div id="timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <div class="question-header">
+            <div class="question-box" id="question-text"></div>
+            <span id="difficulty-badge" class="badge"></span>
+        </div>
+        
+        <div class="options" id="options-container"></div>
+        
+        <div id="explanation" class="explanation-box">
+            <strong>💡 دكتور السيد بيوضحلك:</strong><br>
+            <span id="explanation-text"></span>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn btn-gray" style="display:none;" onclick="prevQuestion()">⬅️ Previous</button>
+            <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>Exam Complete!</h2>
+        <div style="font-size:3rem; font-weight:bold; color:var(--primary);" id="final-score">0%</div>
+        <div style="background:var(--accent); color:white; padding:5px 20px; border-radius:20px; font-weight:700; margin-bottom:20px;" id="rank-text">Student</div>
+        
+        <div id="retry-container" style="display: none;">
+            <p>عندك بعض الأخطاء محتاج تراجعها وتتعلم منها يا دكتور!</p>
+            <button id="retry-btn" class="btn btn-warning" onclick="retryMistakes()">أعد محاولة الأسئلة الخاطئة 🔄</button>
+        </div>
+
+        <div class="contact-card">
+            <strong>👨‍⚕️ Send Score to Dr. El-Sayed:</strong>
+            <p style="margin:5px 0 10px 0;">Please forward your result for evaluation.</p>
+            <div style="font-weight:600;">📱 01065615878 | 💬 @ElBadawi010</div>
+            <div class="social-btns">
+                <a href="#" id="tg-share" target="_blank" class="social-link telegram">Telegram</a>
+                <a href="#" id="wa-share" target="_blank" class="social-link whatsapp">WhatsApp</a>
+            </div>
+        </div>
+        <button class="btn" onclick="location.reload()">Return to Main Menu 🔄</button>
+    </div>
+    <footer style="margin-top:25px; font-size:0.8rem; color:#aaa;">Prepared by: Dr. El-Sayed El-Badawy</footer>
+</div>
+
+<audio id="sound-correct" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+<audio id="sound-wrong" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    const quizTitle = "History Taking & General Examination";
+
+    const mcqQuestions = [
+        { 
+            "question": "A 55-year-old patient presents with shortness of breath on lying flat. He uses 3 pillows at night. What is the term for this decubitus?", 
+            "options": ["Orthopnea", "Trepopnea", "Platypnea", "Apnea"], 
+            "correct": 0, 
+            "explanation": "المريض مش بيقدر يتنفس وهو نايم على ظهره (supine) وبيرتاح لما يقعد. دي حالة بنسميها Orthopnea وبتحصل كتير مع الـ heart failure. [Gen Exam Page: 20]",
+            "difficulty": "hard"
+        },
+        { 
+            "question": "Which of the following is a cause of central cyanosis but NOT peripheral cyanosis alone?", 
+            "options": ["Cold weather", "Massive pulmonary embolism", "Shock", "Raynaud's disease"], 
+            "correct": 1, 
+            "explanation": "الـ Central cyanosis بيحصل مع مشاكل الرئة والقلب زي الـ massive pulmonary embolism، لكن البرد والـ shock والـ Raynaud's بيعملوا peripheral cyanosis. [Gen Exam Page: 25]",
+            "difficulty": "medium"
+        },
+        { 
+            "question": "Which part of the body is the best site to examine for central cyanosis?", 
+            "options": ["Nail bed", "Outer surface of the lip", "Inner surface of the lip", "Tip of nose"], 
+            "correct": 2, 
+            "explanation": "عشان نفحص الـ central cyanosis بنبص على الـ inner surface of the lip أو الـ tongue، لكن الباقي بنشوف فيهم الـ peripheral cyanosis. [Gen Exam Page: 24]",
+            "difficulty": "easy"
+        },
+        { 
+            "question": "A 40-year-old female presents with a yellow ring overlying the iris. She has a high serum cholesterol level. What is this sign called?", 
+            "options": ["Xanthelasma", "Corneal arcus", "Scleral icterus", "Pallor"], 
+            "correct": 1, 
+            "explanation": "الـ Corneal arcus عبارة عن حلقة صفرا حوالين الـ iris، وبتكون مهمة لو المريض أقل من 40 سنة لأنها بتدل على high cholesterol. الـ Xanthelasma بتكون حوالين العين مش على الـ iris. [ECE Notes Page: 20]",
+            "difficulty": "hard"
+        },
+        { 
+            "question": "According to the AVPU scale used in rapid assessment of consciousness, what does the 'P' stand for?", 
+            "options": ["Passive", "Pressure", "Pulse", "Responds to Pain"], 
+            "correct": 3, 
+            "explanation": "مقياس الـ AVPU بيقيم الوعي بسرعة، وحرف الـ P معناه إن المريض Responds to Pain (بيستجيب للألم). [ECE Notes Page: 11]",
+            "difficulty": "easy"
+        },
+        { 
+            "question": "Which of the following diseases is more common in females?", 
+            "options": ["COPD", "Systemic Lupus Erythematosus (SLE)", "Ischemic Heart Disease (IHD)", "Carcinomas"], 
+            "correct": 1, 
+            "explanation": "حسب الـ Personal History، أمراض زي الـ SLE والـ Hypothyroidism والـ Cholecystitis بتكون Common أكتر في الـ females. [ECE Notes Page: 2]",
+            "difficulty": "medium"
+        },
+        { 
+            "question": "A 60-year-old man who worked in a battery factory for 30 years presents with pallor. What is the most likely occupational-related cause?", 
+            "options": ["Lead poisoning causing anemia", "Radiation causing malignancy", "HCV infection", "Stress-induced IHD"], 
+            "correct": 0, 
+            "explanation": "العمال في مصانع البطاريات (Lead workers) بيكونوا عرضة للتسمم بالرصاص اللي بيعمل Anemia و Peripheral neuropathies. [ECE Notes Page: 3]",
+            "difficulty": "hard"
+        },
+        { 
+            "question": "Which of the following is considered a medical sign rather than a symptom?", 
+            "options": ["Cyanosis", "Nausea", "Fatigue", "Dizziness"], 
+            "correct": 0, 
+            "explanation": "الـ Sign هي حاجة الدكتور بيشوفها ويقدر يقيسها زي الـ Cyanosis، لكن الـ Symptom هي شكوى المريض بيحس بيها زي الـ Fatigue والـ Nausea. [ECE Notes Page: 6]",
+            "difficulty": "medium"
+        },
+        { 
+            "question": "Bradycardia in adults is defined as a resting heart rate of less than:", 
+            "options": ["50 bpm", "60 bpm", "70 bpm", "80 bpm"], 
+            "correct": 1, 
+            "explanation": "الـ Bradycardia معناها إن ضربات القلب أقل من الطبيعي، يعني أقل من 60 نبضة في الدقيقة (bpm). [ECE Notes Page: 8]",
+            "difficulty": "easy"
+        },
+        { 
+            "question": "Which of the following causes 'Drum stick' appearance of the fingers?", 
+            "options": ["Peripheral cyanosis", "Clubbing", "Koilonychia", "Splinter hemorrhages"], 
+            "correct": 1, 
+            "explanation": "الـ Third degree clubbing بيعمل شكل الطبلة (Drum stick appearance) في الأصابع نتيجة الـ hypoxia المزمنة. [Gen Exam Page: 33]",
+            "difficulty": "medium"
+        },
+        { 
+            "question": "A physician asks a patient: 'You don't have chest pain when walking, do you?' This type of questioning is best classified as:", 
+            "options": ["Neutral question", "Leading question", "Open-ended question", "Probing question"], 
+            "correct": 1, 
+            "explanation": "السؤال ده بيوجه المريض لإجابة معينة (Leading question)، وده مش مفضل في الـ History taking لأننا المفروض نسأل أسئلة Neutral. [ECE Notes Page: 31]",
+            "difficulty": "easy"
+        },
+        { 
+            "question": "Cachexia is best defined as:", 
+            "options": ["Acute weight loss", "Fluid overload", "Muscle wasting syndrome associated with an underlying illness", "Loss of appetite"], 
+            "correct": 2, 
+            "explanation": "الـ Cachexia هي متلازمة بيحصل فيها فقدان شديد ومستمر للعضلات (Muscle wasting) نتيجة مرض مزمن زي السرطان. [ECE Notes Page: 7]",
+            "difficulty": "medium"
+        },
+        { 
+            "question": "A patient reports coughing up blood-stained mucus. What is the correct medical term to document this symptom?", 
+            "options": ["Hematemesis", "Melena", "Hemoptysis", "Epistaxis"], 
+            "correct": 2, 
+            "explanation": "كحة بدم (Coughing up blood) من الجهاز التنفسي اسمها Hemoptysis. الـ Hematemesis هو قيء دموي من المعدة. [ECE Notes Page: 9]",
+            "difficulty": "hard"
+        },
+        { 
+            "question": "Dysphagia refers to:", 
+            "options": ["Difficulty in swallowing", "Painful swallowing", "Indigestion", "Vomiting"], 
+            "correct": 0, 
+            "explanation": "الـ Dysphagia معناها صعوبة في البلع (Difficulty in swallowing) وهي من أعراض الـ GIT. [ECE Notes Page: 10]",
+            "difficulty": "easy"
+        },
+        { 
+            "question": "If the patient's span is greater than their height, the body built is classified as:", 
+            "options": ["Over built", "Under built", "Average built", "Obese"], 
+            "correct": 1, 
+            "explanation": "لو الـ Span (المسافة بين الذراعين المفرودين) أكبر من الـ Height (الطول)، المريض ده بيعتبر Under built. [Gen Exam Page: 14]",
+            "difficulty": "medium"
+        },
+        { 
+            "question": "A patient's GCS is calculated. His eyes open to pain, he uses inappropriate words, and withdraws from pain. What is his total GCS score?", 
+            "options": ["8", "9", "10", "7"], 
+            "correct": 1, 
+            "explanation": "الـ GCS بيتحسب كالتالي: Eyes open to pain = 2, Inappropriate words = 3, Withdraws to pain = 4. المجموع 2+3+4 = 9. [Gen Exam Page: 12]",
+            "difficulty": "hard"
+        },
+        { 
+            "question": "Which vitamin deficiency is specifically associated with bleeding gums and delayed wound healing?", 
+            "options": ["Vitamin B12", "Vitamin B2", "Vitamin B3", "Vitamin C"], 
+            "correct": 3, 
+            "explanation": "نقص فيتامين سي (Vitamin C) بيعمل مرض الإسقربوط (Scurvy) اللي من أعراضه نزيف اللثة وتأخر التئام الجروح. [Gen Exam Page: 18]",
+            "difficulty": "easy"
+        },
+        { 
+            "question": "A patient has a body mass index (BMI) of 27. How would this BMI generally be interpreted based on the provided calculation example?", 
+            "options": ["Underweight", "Normal", "Overweight", "Obese"], 
+            "correct": 2, 
+            "explanation": "مؤشر كتلة الجسم (BMI) لو 27 بيعتبر Overweight. [Gen Exam Page: 17]",
+            "difficulty": "medium"
+        },
+        { 
+            "question": "During chest examination, you notice a 'pigeon chest'. What is the medical term for this deformity?", 
+            "options": ["Pectus excavatum", "Pectus carinatum", "Kyphoscoliosis", "Barrel chest"], 
+            "correct": 1, 
+            "explanation": "بروز عظمة القص (Sternum) للأمام بيعمل شكل صدر الحمامة، واسمه الطبي Pectus carinatum. [ECE Notes Page: 24]",
+            "difficulty": "hard"
+        },
+        { 
+            "question": "The most reliable site for assessing pulse volume and waveform is:", 
+            "options": ["Radial artery", "Femoral artery", "Carotid artery", "Dorsalis pedis"], 
+            "correct": 2, 
+            "explanation": "عشان نقيم الـ Volume والـ Waveform بتاع النبض بدقة، أحسن مكان هو الـ Carotid artery في الرقبة. [ECE Notes Page: 19]",
+            "difficulty": "medium"
+        },
+        { 
+            "question": "Tachypnea in adults is defined as a respiratory rate greater than:", 
+            "options": ["15 breaths/min", "20 breaths/min", "25 breaths/min", "30 breaths/min"], 
+            "correct": 1, 
+            "explanation": "الـ Tachypnea يعني تنفس سريع، وفي البالغين بيكون أكتر من 20 نفس في الدقيقة (breaths per minute). [ECE Notes Page: 9]",
+            "difficulty": "easy"
+        },
+        { 
+            "question": "Steatorrhea is characterized by:", 
+            "options": ["Black tarry stools", "Fresh blood in stool", "Excess fat in feces making it pale and bulky", "Watery bowel movements"], 
+            "correct": 2, 
+            "explanation": "الـ Steatorrhea معناها وجود دهون زيادة في البراز، وبيكون bulky ولونه فاتح وريحته سيئة جداً. [ECE Notes Page: 11]",
+            "difficulty": "medium"
+        },
+        { 
+            "question": "A patient presents with fine tremors. He mentions taking a specific medication for asthma. Which drug is most likely causing his tremors?", 
+            "options": ["Steroids", "B2 agonist", "Antihypertensive drugs", "Insulin"], 
+            "correct": 1, 
+            "explanation": "الـ B2 agonists والـ theophylline من الأدوية اللي بتستخدم في الربو وممكن تعمل Tremors كعرض جانبي. [Gen Exam Page: 34]",
+            "difficulty": "hard"
+        },
+        { 
+            "question": "Which of the following is a cause of non-pitting edema?", 
+            "options": ["Cardiac diseases", "Renal diseases", "Lymphatic filariasis", "Liver diseases"], 
+            "correct": 2, 
+            "explanation": "الـ Lymphatic filariasis بتعمل انسداد في الأوعية الليمفاوية، وده بيعمل Non-pitting edema في الرجلين. باقي الأسباب بتعمل Pitting edema. [Gen Exam Page: 41]",
+            "difficulty": "medium"
+        },
+        { 
+            "question": "What is the normal shape of the chest?", 
+            "options": ["Barrel shaped", "Elliptical in shape", "Pigeon shaped", "Funnel shaped"], 
+            "correct": 1, 
+            "explanation": "الشكل الطبيعي للصدر بيكون بيضاوي (Elliptical in shape) و Symmetrical. [ECE Notes Page: 25]",
+            "difficulty": "easy"
+        },
+        { 
+            "question": "When percussing the midclavicular line, the note is normally resonant until which intercostal space where the liver dullness begins?", 
+            "options": ["4th ICS", "5th ICS", "6th ICS", "7th ICS"], 
+            "correct": 1, 
+            "explanation": "عند الفحص بالـ Percussion في الـ RT midclavicular line، بنلاقي dullness بتاع الـ liver بيبدأ عند الـ 5th ICS. [ECE Notes Page: 25]",
+            "difficulty": "medium"
+        },
+        { 
+            "question": "A patient complains of muscle pain in his calf on mild exertion (walking), which is relieved by rest. What is this symptom called?", 
+            "options": ["Neuropathy", "Intermittent claudication", "Fatigue", "Asthenia"], 
+            "correct": 1, 
+            "explanation": "الألم اللي بيحصل في عضلة السمانة (calf) مع المجهود وبيختفي مع الراحة اسمه Intermittent claudication، وبيدل على نقص الدم الواصل للعضلات. [ECE Notes Page: 8]",
+            "difficulty": "hard"
+        },
+        { 
+            "question": "Which of the following is NOT a component of a full medical history?", 
+            "options": ["Personal history", "Chief complaint", "Physical examination", "Family history"], 
+            "correct": 2, 
+            "explanation": "الـ Physical examination هو الفحص الإكلينيكي ومش جزء من أخذ التاريخ المرضي (History taking) اللي بيعتمد على كلام المريض. [ECE Notes Page: 1]",
+            "difficulty": "easy"
+        },
+        { 
+            "question": "A patient presents with dark black, tarry feces with a strong odor. This is termed:", 
+            "options": ["Hematemesis", "Melena", "Hematochezia", "Steatorrhea"], 
+            "correct": 1, 
+            "explanation": "البراز الأسود اللي زي القطران (Tarry feces) اسمه Melena، وبيحصل نتيجة نزيف في الجزء العلوي من الجهاز الهضمي (Upper GI bleeding). [ECE Notes Page: 10]",
+            "difficulty": "medium"
+        },
+        { 
+            "question": "A 65-year-old patient with long-standing COPD develops CO2 retention. What specific neurological sign might you find in his hands?", 
+            "options": ["Fine tremors", "Coarse (flapping) tremors", "Splinter hemorrhages", "Koilonychia"], 
+            "correct": 1, 
+            "explanation": "تراكم ثاني أكسيد الكربون (CO2 retention) في حالات الفشل التنفسي من النوع الثاني بيعمل Coarse (flapping) tremors في الأيدين. [Gen Exam Page: 34]",
+            "difficulty": "hard"
+        }
+    ];
+
+    let userAnswers = [];
+    let questionQueue = [];
+    let currentQueueIndex = 0;
+    let timer;
+    const timePerQuestion = 60; // 60 seconds per MCQ
+
+    document.getElementById('quiz-title-display').innerText = quizTitle;
+
+    function startQuiz() {
+        if(mcqQuestions.length === 0) {
+            alert("No questions found! Please add questions to the array.");
+            return;
+        }
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').value;
+        questionQueue = [];
+        
+        // Filter questions based on selected difficulty
+        mcqQuestions.forEach((q, index) => {
+            if (selectedDifficulty === 'all' || q.difficulty === selectedDifficulty) {
+                questionQueue.push(index);
+            }
+        });
+
+        if(questionQueue.length === 0) {
+            alert("No questions available for the selected difficulty level.");
+            return;
+        }
+
+        userAnswers = new Array(mcqQuestions.length).fill(null);
+        currentQueueIndex = 0;
+        
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        
+        document.getElementById('question-text').innerText = "Q" + (currentQueueIndex + 1) + ". " + currentQuestion.question;
+        
+        // Set Difficulty Badge
+        const badge = document.getElementById('difficulty-badge');
+        badge.innerText = currentQuestion.difficulty || "unrated";
+        badge.className = "badge"; // Reset classes
+        if(currentQuestion.difficulty === 'easy') badge.classList.add('badge-easy');
+        else if(currentQuestion.difficulty === 'medium') badge.classList.add('badge-medium');
+        else if(currentQuestion.difficulty === 'hard') badge.classList.add('badge-hard');
+        
+        const progressPercent = ((currentQueueIndex) / questionQueue.length) * 100;
+        document.getElementById('progress').style.width = progressPercent + "%";
+
+        document.getElementById('prev-btn').style.display = currentQueueIndex > 0 ? 'block' : 'none';
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        currentQuestion.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.classList.add('option-btn');
+            button.onclick = () => selectAnswer(index, button);
+            container.appendChild(button);
+        });
+
+        if (userAnswers[realIndex] !== null) {
+            document.getElementById('timer').innerText = '⏳ Saved Answer';
+            restoreAnswerState();
+        } else {
+            startTimer();
+        }
+    }
+
+    function resetState() {
+        clearInterval(timer);
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
+        document.getElementById('timer').innerText = '';
+    }
+
+    function startTimer() {
+        let timeLeft = timePerQuestion;
+        document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                let realIndex = questionQueue[currentQueueIndex];
+                userAnswers[realIndex] = -1; // -1 means timeout
+                playSound('wrong');
+                restoreAnswerState();
+            }
+        }, 1000);
+    }
+
+    function selectAnswer(selectedIndex, btn) {
+        clearInterval(timer);
+        let realIndex = questionQueue[currentQueueIndex];
+        userAnswers[realIndex] = selectedIndex;
+        
+        const currentQuestion = mcqQuestions[realIndex];
+        if (selectedIndex === currentQuestion.correct) {
+            playSound('correct');
+        } else {
+            playSound('wrong');
+        }
+
+        restoreAnswerState();
+    }
+
+    function restoreAnswerState() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        const correctIndex = currentQuestion.correct;
+        const answeredIndex = userAnswers[realIndex];
+        const allButtons = document.querySelectorAll('.option-btn');
+
+        if (answeredIndex !== -1 && answeredIndex !== null) {
+            if (answeredIndex === correctIndex) {
+                allButtons[answeredIndex].classList.add('correct');
+            } else {
+                allButtons[answeredIndex].classList.add('wrong');
+                allButtons[correctIndex].classList.add('correct');
+            }
+        } else if (answeredIndex === -1) {
+            allButtons[correctIndex].classList.add('correct');
+        }
+
+        disableOptions();
+        showExplanation();
+        
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.display = 'block';
+        nextBtn.innerText = (currentQueueIndex === questionQueue.length - 1) ? "Finish Exam 🏁" : "Next Question ➡️";
+    }
+
+    function disableOptions() {
+        const allButtons = document.querySelectorAll('.option-btn');
+        allButtons.forEach(button => button.classList.add('disabled'));
+    }
+
+    function showExplanation() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        document.getElementById('explanation-text').innerText = currentQuestion.explanation;
+        document.getElementById('explanation').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentQueueIndex < questionQueue.length - 1) {
+            currentQueueIndex++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQueueIndex > 0) {
+            currentQueueIndex--;
+            loadQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        let finalScore = 0;
+        let wrongIndices = [];
+        
+        // Calculate score based ONLY on the questions in the current queue
+        questionQueue.forEach((realIndex) => {
+            if (userAnswers[realIndex] === mcqQuestions[realIndex].correct) {
+                finalScore++;
+            } else {
+                wrongIndices.push(realIndex);
+            }
+        });
+
+        const percentage = Math.round((finalScore / questionQueue.length) * 100);
+        document.getElementById('final-score').innerText = percentage + "%";
+        
+        let rank = "Fail (راسب)";
+        if (percentage >= 90) rank = "Excellent (ممتاز) 🌟";
+        else if (percentage >= 80) rank = "Very Good (جيد جداً) 👏";
+        else if (percentage >= 65) rank = "Good (جيد) 👍";
+        else if (percentage >= 50) rank = "Pass (مقبول) 😐";
+        
+        document.getElementById('rank-text').innerText = rank;
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').options[document.getElementById('difficulty-filter').selectedIndex].text;
+        
+        const message = `Hello Dr. El-Sayed, I completed the exam: [${quizTitle}]\nMode: ${selectedDifficulty}\nScore: ${percentage}% (${finalScore}/${questionQueue.length})\nRank: ${rank}`;
+        const encodedMsg = encodeURIComponent(message);
+        
+        document.getElementById('tg-share').href = `https://t.me/ELBADAWI010?text=${encodedMsg}`;
+        document.getElementById('wa-share').href = `https://wa.me/201065615878?text=${encodedMsg}`;
+
+        const retryContainer = document.getElementById('retry-container');
+        if (wrongIndices.length > 0) {
+            retryContainer.style.display = 'block';
+            document.getElementById('retry-btn').innerText = `أعد محاولة الأسئلة الخاطئة (${wrongIndices.length}) 🔄`;
+            window.currentWrongIndices = wrongIndices;
+        } else {
+            retryContainer.style.display = 'none';
+        }
+    }
+
+    function retryMistakes() {
+        questionQueue = window.currentWrongIndices;
+        currentQueueIndex = 0;
+        
+        questionQueue.forEach(idx => userAnswers[idx] = null);
+        
+        document.getElementById('result-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function playSound(type) {
+        const id = type === 'correct' ? 'sound-correct' : 'sound-wrong';
+        document.getElementById(id).play().catch(e => {});
+    }
+</script>
+</body>
+</html>
